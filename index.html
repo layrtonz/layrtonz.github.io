@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Layrton Silva — Analista de Dados Jr.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #eef2f0;
+    --paper-line: #cbd6d2;
+    --ink: #14231f;
+    --ink-soft: #4b5c57;
+    --teal: #1e6f63;
+    --teal-deep: #12463e;
+    --amber: #d9a441;
+    --card: #ffffff;
+    --shadow: 0 1px 0 rgba(20,35,31,0.06);
+    --radius: 4px;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'Inter', sans-serif;
+    --display: 'Space Grotesk', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--paper-line) 1px, transparent 1px) 0 0/100% 42px,
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px) 0 0/42px 100%,
+      var(--paper);
+    background-attachment: fixed;
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px;}
+
+  /* NAV */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter: blur(6px);
+    background: rgba(238,242,240,0.85);
+    border-bottom:1px solid var(--paper-line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px; max-width:1040px; margin:0 auto;
+  }
+  .nav-brand{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.02em; color:var(--ink-soft);
+  }
+  .nav-brand b{color:var(--ink);}
+  .nav-links{display:flex; gap:22px; font-family:var(--mono); font-size:13px;}
+  .nav-links a{text-decoration:none; color:var(--ink-soft); transition:color .15s ease;}
+  .nav-links a:hover{color:var(--teal-deep);}
+  .nav-cta{
+    font-family:var(--mono); font-size:12px; padding:7px 14px;
+    border:1px solid var(--ink); border-radius:var(--radius);
+    text-decoration:none; color:var(--ink); white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--ink); color:var(--paper);}
+  @media (max-width:640px){ .nav-links{display:none;} }
+
+  /* HERO / DASHBOARD */
+  .hero{padding:64px 0 40px;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; color:var(--teal-deep);
+    display:flex; align-items:center; gap:8px; margin-bottom:18px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--amber);}
+
+  .dash{
+    background:var(--card);
+    border:1px solid var(--paper-line);
+    border-radius:8px;
+    box-shadow: 0 1px 2px rgba(20,35,31,0.04), 0 8px 24px -12px rgba(20,35,31,0.15);
+    overflow:hidden;
+  }
+  .dash-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:10px 16px; border-bottom:1px solid var(--paper-line);
+    font-family:var(--mono); font-size:12px; color:var(--ink-soft);
+  }
+  .dash-bar .traffic{display:flex; gap:6px; margin-right:6px;}
+  .dash-bar .traffic span{width:9px;height:9px;border-radius:50%;background:var(--paper-line);}
+  .dash-body{padding:36px 32px 32px;}
+  h1.title{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(34px, 5.6vw, 58px);
+    line-height:1.02; margin:0 0 10px; letter-spacing:-0.01em;
+  }
+  .role{
+    font-family:var(--mono); font-size:15px; color:var(--teal-deep);
+    margin:0 0 22px;
+  }
+  .role .sep{color:var(--paper-line);}
+  .lede{
+    font-size:16px; line-height:1.65; color:var(--ink-soft);
+    max-width:560px; margin:0 0 30px;
+  }
+
+  .kpis{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--paper-line); border:1px solid var(--paper-line);
+    border-radius:6px; overflow:hidden;
+  }
+  .kpi{background:var(--card); padding:16px 14px;}
+  .kpi .n{font-family:var(--display); font-weight:700; font-size:26px; color:var(--ink);}
+  .kpi .l{font-family:var(--mono); font-size:11px; color:var(--ink-soft); margin-top:4px;}
+  @media (max-width:640px){ .kpis{grid-template-columns:repeat(2,1fr);} }
+
+  .hero-actions{display:flex; gap:12px; margin-top:28px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:13px; padding:11px 20px;
+    border-radius:var(--radius); text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    border:1px solid transparent; transition:transform .12s ease, background .15s ease;
+  }
+  .btn-primary{background:var(--teal-deep); color:#f2f7f5;}
+  .btn-primary:hover{background:var(--teal); transform:translateY(-1px);}
+  .btn-ghost{border-color:var(--ink); color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:var(--paper);}
+
+  /* SECTION GENERIC */
+  section{padding:56px 0;}
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:28px;}
+  .sec-head .cell{
+    font-family:var(--mono); font-size:12px; color:var(--ink-soft);
+    border:1px solid var(--paper-line); border-radius:3px; padding:2px 7px; background:var(--card);
+  }
+  .sec-head h2{font-family:var(--display); font-size:26px; margin:0; letter-spacing:-0.01em;}
+
+  /* ABOUT / SKILLS */
+  .about-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:44px; align-items:start;}
+  @media (max-width:760px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid p{font-size:15.5px; line-height:1.75; color:var(--ink-soft);}
+  .about-grid p + p{margin-top:14px;}
+
+  .skills-sheet{border:1px solid var(--paper-line); border-radius:6px; overflow:hidden; background:var(--card);}
+  .skills-row{display:flex; border-bottom:1px solid var(--paper-line);}
+  .skills-row:last-child{border-bottom:none;}
+  .skills-row .idx{
+    width:34px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:11px; color:var(--ink-soft);
+    background:var(--paper); border-right:1px solid var(--paper-line);
+  }
+  .skills-row .cells{display:flex; flex-wrap:wrap; flex:1;}
+  .skills-row .cells span{
+    padding:10px 14px; font-family:var(--mono); font-size:12.5px;
+    border-right:1px solid var(--paper-line);
+  }
+  .skills-row .cells span:last-child{border-right:none;}
+
+  /* PROJECTS */
+  .projects{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media (max-width:760px){ .projects{grid-template-columns:1fr;} }
+  .pcard{
+    background:var(--card); border:1px solid var(--paper-line); border-radius:8px;
+    padding:26px; display:flex; flex-direction:column; gap:14px;
+    transition:box-shadow .15s ease, transform .15s ease;
+  }
+  .pcard:hover{box-shadow:0 10px 26px -14px rgba(20,35,31,0.25); transform:translateY(-2px);}
+  .pcard .ptag{
+    font-family:var(--mono); font-size:11px; color:var(--teal-deep);
+    background:#e4efec; display:inline-block; padding:3px 8px; border-radius:3px; width:max-content;
+  }
+  .pcard h3{font-family:var(--display); font-size:20px; margin:0;}
+  .pcard p{font-size:14.5px; line-height:1.6; color:var(--ink-soft); margin:0;}
+  .pcard .stack{display:flex; flex-wrap:wrap; gap:6px; margin-top:2px;}
+  .pcard .stack span{
+    font-family:var(--mono); font-size:11px; color:var(--ink-soft);
+    border:1px solid var(--paper-line); border-radius:3px; padding:3px 8px;
+  }
+  .pcard .plink{
+    margin-top:auto; font-family:var(--mono); font-size:12.5px; color:var(--ink);
+    text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+  }
+  .pcard .plink:hover{color:var(--teal-deep);}
+  .pcard.more{
+    align-items:flex-start; justify-content:center; border-style:dashed; color:var(--ink-soft);
+  }
+
+  /* EXPERIENCE TIMELINE */
+  .tl{border-left:1px solid var(--paper-line); margin-left:6px; padding-left:26px;}
+  .tl-item{position:relative; padding-bottom:34px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:''; position:absolute; left:-31px; top:4px;
+    width:9px; height:9px; border-radius:50%; background:var(--teal-deep); border:2px solid var(--paper);
+  }
+  .tl-item .when{font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); margin-bottom:4px;}
+  .tl-item h4{font-family:var(--display); font-size:17px; margin:0 0 8px;}
+  .tl-item ul{margin:0; padding-left:18px; color:var(--ink-soft); font-size:14px; line-height:1.65;}
+  .tl-item li{margin-bottom:4px;}
+
+  /* CERT */
+  .cert-sheet{border:1px solid var(--paper-line); border-radius:6px; overflow:hidden; background:var(--card);}
+  .cert-head-row, .cert-row{
+    display:grid; grid-template-columns:2.1fr 1.3fr 0.85fr 0.95fr;
+    border-bottom:1px solid var(--paper-line);
+  }
+  .cert-row:last-child{border-bottom:none;}
+  .cert-head-row{
+    background:var(--paper); font-family:var(--mono); font-size:10.5px; letter-spacing:0.03em;
+    color:var(--ink-soft); text-transform:uppercase;
+  }
+  .cert-head-row div, .cert-row div{padding:12px 14px; border-right:1px solid var(--paper-line);}
+  .cert-head-row div:last-child, .cert-row div:last-child{border-right:none;}
+  .cert-row{font-size:13.5px;}
+  .cert-row .c-name{font-weight:600; color:var(--ink);}
+  .cert-row .c-inst{color:var(--ink-soft);}
+  .cert-row .c-hours{font-family:var(--mono); font-size:12px; color:var(--teal-deep);}
+  .cert-row .c-date{font-family:var(--mono); font-size:12px; color:var(--ink-soft);}
+  .cert-row.new .c-name::after{
+    content:'NOVO'; font-family:var(--mono); font-size:9px; color:var(--teal-deep);
+    background:#e4efec; border-radius:3px; padding:2px 5px; margin-left:8px; vertical-align:middle;
+  }
+  @media (max-width:700px){
+    .cert-head-row{display:none;}
+    .cert-row{grid-template-columns:1fr; }
+    .cert-row div{border-right:none; border-bottom:1px dashed var(--paper-line); padding:8px 14px;}
+    .cert-row div:last-child{border-bottom:none;}
+    .cert-row .c-hours::before{content:'Carga horária: ';color:var(--ink-soft);}
+    .cert-row .c-date::before{content:'Concluído em: ';color:var(--ink-soft);}
+  }
+
+  /* FOOTER / CONTACT */
+  footer{
+    background:var(--teal-deep); color:#eaf3f0; padding:56px 0 34px; margin-top:20px;
+  }
+  footer h2{font-family:var(--display); font-size:30px; margin:0 0 10px;}
+  footer p{color:#c3d8d2; font-size:15px; max-width:480px; line-height:1.6;}
+  .contact-links{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px;}
+  .contact-links a{
+    font-family:var(--mono); font-size:13px; text-decoration:none; color:#eaf3f0;
+    border:1px solid rgba(234,243,240,0.3); border-radius:var(--radius); padding:10px 16px;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .contact-links a:hover{background:rgba(234,243,240,0.12); border-color:#eaf3f0;}
+  .foot-bottom{
+    margin-top:44px; padding-top:20px; border-top:1px solid rgba(234,243,240,0.18);
+    font-family:var(--mono); font-size:11.5px; color:#9fbdb5; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  }
+
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand"><b>Layrton Silva</b> · Analista de Dados Jr.</div>
+    <nav class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#formacao">Formação</a>
+    </nav>
+    <a class="nav-cta" href="#contato">Contato</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span> RELATORIO_PORTFOLIO — atualizado em 2026</div>
+    <div class="dash reveal">
+      <div class="dash-bar">
+        <div class="traffic"><span></span><span></span><span></span></div>
+        portfolio_layrton.xlsx — Painel 1
+      </div>
+      <div class="dash-body">
+        <h1 class="title">Layrton Silva</h1>
+        <p class="role">Analista de Dados Jr. <span class="sep">/</span> Python · SQL · Power BI <span class="sep">/</span> Fortaleza, CE</p>
+        <p class="lede">Transformo dados soltos em relatórios que gestores realmente usam. Base construída em rotinas administrativas, hoje aplicada à automação, organização e análise de dados.</p>
+
+        <div class="kpis">
+          <div class="kpi"><div class="n">2+</div><div class="l">ANOS DE EXPERIÊNCIA</div></div>
+          <div class="kpi"><div class="n">6+</div><div class="l">FERRAMENTAS DE DADOS</div></div>
+          <div class="kpi"><div class="n">2</div><div class="l">PROJETOS PUBLICADOS</div></div>
+          <div class="kpi"><div class="n">8</div><div class="l">CURSOS CONCLUÍDOS</div></div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projetos">Ver projetos ↓</a>
+          <a class="btn btn-ghost" href="mailto:layrton.caio00@gmail.com">Enviar e-mail</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="sec-head"><span class="cell">A1</span><h2>Sobre</h2></div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>Atuo com análise de dados desenvolvendo scripts em Python para automação de processos, dashboards em Power BI para acompanhamento de indicadores, e rotinas de organização e atualização de bases de dados que dão suporte à tomada de decisão de gestores.</p>
+        <p>Antes disso, construí uma base sólida em rotinas administrativas — controle documental, suporte a compras e organização de planilhas — que hoje se traduz em atenção a detalhes e disciplina de processos aplicada ao trabalho com dados.</p>
+        <p>Atualmente curso Ciência da Computação (Estácio) e sigo me atualizando por meio de certificações em análise de dados, BI e ciência de dados.</p>
+      </div>
+      <div class="skills-sheet reveal">
+        <div class="skills-row"><div class="idx">01</div><div class="cells"><span>Python</span><span>SQL</span></div></div>
+        <div class="skills-row"><div class="idx">02</div><div class="cells"><span>Power BI</span><span>Excel</span></div></div>
+        <div class="skills-row"><div class="idx">03</div><div class="cells"><span>ETL</span><span>Bancos de Dados</span></div></div>
+        <div class="skills-row"><div class="idx">04</div><div class="cells"><span>Dashboards</span><span>Automação</span></div></div>
+        <div class="skills-row"><div class="idx">05</div><div class="cells"><span>Rotinas Administrativas</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <div class="sec-head"><span class="cell">A2</span><h2>Projetos</h2></div>
+    <div class="projects">
+      <div class="pcard reveal">
+        <span class="ptag">WEB APP</span>
+        <h3>Fake Pinterest</h3>
+        <p>Aplicação web desenvolvida em Python e Flask, com upload e gerenciamento de imagens, integração com banco de dados e lógica de backend para manipulação de informações.</p>
+        <div class="stack"><span>Python</span><span>Flask</span><span>SQL</span></div>
+        <a class="plink" href="https://github.com/layrtonz/pinboard-flask" target="_blank" rel="noopener">Ver no GitHub →</a>
+      </div>
+      <div class="pcard reveal">
+        <span class="ptag">DADOS &amp; BI</span>
+        <h3>Dashboards e Estudos em Dados</h3>
+        <p>Conjunto de dashboards e análises exploratórias com foco em tratamento de dados, acompanhamento de indicadores e geração de insights para tomada de decisão.</p>
+        <div class="stack"><span>Python</span><span>Power BI</span><span>Análise de Dados</span></div>
+        <a class="plink" href="https://github.com/layrtonz/python-insights" target="_blank" rel="noopener">Ver no GitHub →</a>
+      </div>
+      <div class="pcard more reveal">
+        <span class="ptag">EM BREVE</span>
+        <h3>Novos projetos</h3>
+        <p>Este espaço será atualizado conforme novos projetos forem publicados no GitHub.</p>
+        <a class="plink" href="https://github.com/layrtonz" target="_blank" rel="noopener">Acompanhar no GitHub →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <div class="sec-head"><span class="cell">A3</span><h2>Experiência</h2></div>
+    <div class="tl">
+      <div class="tl-item reveal">
+        <div class="when">JAN 2024 — OUT 2025</div>
+        <h4>Analista de Backoffice, Minsait</h4>
+        <ul>
+          <li>Desenvolvi script em Python para automatizar upload, armazenamento e recuperação de arquivos em banco de dados.</li>
+          <li>Criei e mantive dashboards e relatórios de indicadores em Power BI, apresentados diretamente a gestores.</li>
+          <li>Realizei manipulação e atualização contínua de bases de dados, garantindo qualidade e confiabilidade das informações.</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="when">DEZ 2020 — MAR 2022</div>
+        <h4>Auxiliar Administrativo, Pole Alimentos</h4>
+        <ul>
+          <li>Controle de recebimento, conferência e envio de notas fiscais.</li>
+          <li>Suporte ao processo de compras de materiais e acompanhamento de fornecedores.</li>
+          <li>Organização e atualização de planilhas administrativas e logísticas da equipe.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="formacao">
+    <div class="sec-head"><span class="cell">A4</span><h2>Formação &amp; Certificações</h2></div>
+    <p style="font-size:14.5px;color:var(--ink-soft);margin:-14px 0 20px;">Ciência da Computação — Estácio <em>(em andamento, início ago/2025)</em></p>
+    <div class="cert-sheet reveal">
+      <div class="cert-head-row">
+        <div>Curso</div><div>Instituição</div><div>Carga horária</div><div>Conclusão</div>
+      </div>
+      <div class="cert-row">
+        <div class="c-name">Análise de Dados e Inteligência de Negócios</div>
+        <div class="c-inst">GRAN Faculdade</div>
+        <div class="c-hours">30h</div>
+        <div class="c-date">23/06/2026</div>
+      </div>
+      <div class="cert-row">
+        <div class="c-name">Fundamentos da Nuvem AWS</div>
+        <div class="c-inst">Santander Jornada Tech AWS / AWS Treina Brasil</div>
+        <div class="c-hours">3h53</div>
+        <div class="c-date">11/05/2026</div>
+      </div>
+      <div class="cert-row new">
+        <div class="c-name">Trilha Fundamentar</div>
+        <div class="c-inst">Rocketseat — Discover</div>
+        <div class="c-hours">27h46</div>
+        <div class="c-date">10/06/2023</div>
+      </div>
+      <div class="cert-row new">
+        <div class="c-name">Trilha Especializar</div>
+        <div class="c-inst">Rocketseat — Discover</div>
+        <div class="c-hours">11h11</div>
+        <div class="c-date">03/07/2023</div>
+      </div>
+      <div class="cert-row">
+        <div class="c-name">Introdução à Ciência de Dados</div>
+        <div class="c-inst">Santander Open Academy</div>
+        <div class="c-hours">—</div>
+        <div class="c-date">—</div>
+      </div>
+      <div class="cert-row">
+        <div class="c-name">Formação Análise de Dados</div>
+        <div class="c-inst">Xperiun</div>
+        <div class="c-hours">—</div>
+        <div class="c-date">—</div>
+      </div>
+      <div class="cert-row">
+        <div class="c-name">Análise de Dados</div>
+        <div class="c-inst">Hashtag Treinamentos</div>
+        <div class="c-hours">—</div>
+        <div class="c-date">—</div>
+      </div>
+      <div class="cert-row">
+        <div class="c-name">Redes de Computadores</div>
+        <div class="c-inst">Curso em Vídeo</div>
+        <div class="c-hours">—</div>
+        <div class="c-date">—</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer id="contato">
+  <div class="wrap">
+    <h2>Vamos conversar?</h2>
+    <p>Aberto a oportunidades como Analista de Dados Jr. ou Analista de BI. Também disponível para conversar sobre posições administrativas com uso de dados e planilhas.</p>
+    <div class="contact-links">
+      <a href="mailto:layrton.caio00@gmail.com">layrton.caio00@gmail.com</a>
+      <a href="tel:+5585986177040">(85) 98617-7040</a>
+      <a href="https://www.linkedin.com/in/layrtonz/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/layrtonz" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="foot-bottom">
+      <span>Fortaleza, CE — Brasil</span>
+      <span>Portfólio construído para candidaturas 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  items.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
